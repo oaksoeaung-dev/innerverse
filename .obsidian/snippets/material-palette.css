@@ -1,0 +1,484 @@
+/*
+ * Material 3 palette for Obsidian
+ *
+ * Layer 1  reference palette  --md-ref-palette-*   the tonal palettes, copied verbatim
+ * Layer 2  system roles       --md-sys-color-*     M3 color roles, one set per light/dark
+ * Layer 3  Obsidian mapping                        Obsidian's own variables, pointed at roles
+ *
+ * Role usage follows https://m3.material.io/styles/color/roles
+ * Tone-per-role numbers follow Angular Material's M3 theme (the generator of the palette).
+ * To change a color, edit layer 1 or 2. Layer 3 should only ever reference roles.
+ */
+
+/* ───────────── Layer 1: reference palette ───────────── */
+body {
+  --md-ref-palette-primary-0: #000000;
+  --md-ref-palette-primary-10: #071749;
+  --md-ref-palette-primary-20: #1f2d5f;
+  --md-ref-palette-primary-25: #2b386b;
+  --md-ref-palette-primary-30: #374477;
+  --md-ref-palette-primary-35: #434f84;
+  --md-ref-palette-primary-40: #4f5c90;
+  --md-ref-palette-primary-50: #6874ab;
+  --md-ref-palette-primary-60: #818ec6;
+  --md-ref-palette-primary-70: #9ca8e3;
+  --md-ref-palette-primary-80: #b7c4ff;
+  --md-ref-palette-primary-90: #dde1ff;
+  --md-ref-palette-primary-95: #efefff;
+  --md-ref-palette-primary-98: #fbf8ff;
+  --md-ref-palette-primary-99: #fefbff;
+  --md-ref-palette-primary-100: #ffffff;
+
+  --md-ref-palette-secondary-0: #000000;
+  --md-ref-palette-secondary-10: #001b3e;
+  --md-ref-palette-secondary-20: #002f65;
+  --md-ref-palette-secondary-25: #023a78;
+  --md-ref-palette-secondary-30: #184684;
+  --md-ref-palette-secondary-35: #285291;
+  --md-ref-palette-secondary-40: #365e9e;
+  --md-ref-palette-secondary-50: #5077b8;
+  --md-ref-palette-secondary-60: #6b91d4;
+  --md-ref-palette-secondary-70: #86acf1;
+  --md-ref-palette-secondary-80: #aac7ff;
+  --md-ref-palette-secondary-90: #d7e3ff;
+  --md-ref-palette-secondary-95: #ecf0ff;
+  --md-ref-palette-secondary-98: #f9f9ff;
+  --md-ref-palette-secondary-99: #fdfbff;
+  --md-ref-palette-secondary-100: #ffffff;
+
+  --md-ref-palette-tertiary-0: #000000;
+  --md-ref-palette-tertiary-10: #001c3b;
+  --md-ref-palette-tertiary-20: #003060;
+  --md-ref-palette-tertiary-25: #003b73;
+  --md-ref-palette-tertiary-30: #004788;
+  --md-ref-palette-tertiary-35: #185395;
+  --md-ref-palette-tertiary-40: #295fa2;
+  --md-ref-palette-tertiary-50: #4678bc;
+  --md-ref-palette-tertiary-60: #6292d8;
+  --md-ref-palette-tertiary-70: #7dadf5;
+  --md-ref-palette-tertiary-80: #a7c8ff;
+  --md-ref-palette-tertiary-90: #d5e3ff;
+  --md-ref-palette-tertiary-95: #ebf1ff;
+  --md-ref-palette-tertiary-98: #f9f9ff;
+  --md-ref-palette-tertiary-99: #fdfbff;
+  --md-ref-palette-tertiary-100: #ffffff;
+
+  --md-ref-palette-neutral-0: #000000;
+  --md-ref-palette-neutral-4: #090e17;
+  --md-ref-palette-neutral-6: #0e141c;
+  --md-ref-palette-neutral-10: #171c25;
+  --md-ref-palette-neutral-12: #1b2029;
+  --md-ref-palette-neutral-17: #252a34;
+  --md-ref-palette-neutral-20: #2c313a;
+  --md-ref-palette-neutral-22: #30353f;
+  --md-ref-palette-neutral-24: #343943;
+  --md-ref-palette-neutral-25: #373c45;
+  --md-ref-palette-neutral-30: #424751;
+  --md-ref-palette-neutral-35: #4e525d;
+  --md-ref-palette-neutral-40: #5a5e69;
+  --md-ref-palette-neutral-50: #727782;
+  --md-ref-palette-neutral-60: #8c919c;
+  --md-ref-palette-neutral-70: #a7abb7;
+  --md-ref-palette-neutral-80: #c2c6d3;
+  --md-ref-palette-neutral-87: #d6dae6;
+  --md-ref-palette-neutral-90: #dee2ef;
+  --md-ref-palette-neutral-92: #e4e8f5;
+  --md-ref-palette-neutral-94: #eaeefb;
+  --md-ref-palette-neutral-95: #ecf0fd;
+  --md-ref-palette-neutral-96: #f0f3ff;
+  --md-ref-palette-neutral-98: #f9f9ff;
+  --md-ref-palette-neutral-99: #fdfbff;
+  --md-ref-palette-neutral-100: #ffffff;
+
+  --md-ref-palette-neutral-variant-0: #000000;
+  --md-ref-palette-neutral-variant-10: #171c1f;
+  --md-ref-palette-neutral-variant-20: #2c3134;
+  --md-ref-palette-neutral-variant-25: #373c3f;
+  --md-ref-palette-neutral-variant-30: #43474a;
+  --md-ref-palette-neutral-variant-35: #4e5356;
+  --md-ref-palette-neutral-variant-40: #5a5f62;
+  --md-ref-palette-neutral-variant-50: #73787a;
+  --md-ref-palette-neutral-variant-60: #8d9194;
+  --md-ref-palette-neutral-variant-70: #a7acaf;
+  --md-ref-palette-neutral-variant-80: #c3c7ca;
+  --md-ref-palette-neutral-variant-90: #dfe3e6;
+  --md-ref-palette-neutral-variant-95: #edf1f4;
+  --md-ref-palette-neutral-variant-98: #f6fafd;
+  --md-ref-palette-neutral-variant-99: #fafdff;
+  --md-ref-palette-neutral-variant-100: #ffffff;
+
+  --md-ref-palette-error-0: #000000;
+  --md-ref-palette-error-10: #40000a;
+  --md-ref-palette-error-20: #680016;
+  --md-ref-palette-error-25: #7d001d;
+  --md-ref-palette-error-30: #920023;
+  --md-ref-palette-error-35: #a8002a;
+  --md-ref-palette-error-40: #bf0031;
+  --md-ref-palette-error-50: #ed0240;
+  --md-ref-palette-error-60: #ff5262;
+  --md-ref-palette-error-70: #ff888d;
+  --md-ref-palette-error-80: #ffb3b4;
+  --md-ref-palette-error-90: #ffdad9;
+  --md-ref-palette-error-95: #ffedec;
+  --md-ref-palette-error-98: #fff8f7;
+  --md-ref-palette-error-99: #fffbff;
+  --md-ref-palette-error-100: #ffffff;
+}
+
+/* ───────────── Layer 2: system roles, light ───────────── */
+body.theme-light {
+  --md-sys-color-primary: var(--md-ref-palette-primary-40);
+  --md-sys-color-on-primary: var(--md-ref-palette-primary-100);
+  --md-sys-color-primary-container: var(--md-ref-palette-primary-90);
+  --md-sys-color-on-primary-container: var(--md-ref-palette-primary-10);
+
+  --md-sys-color-secondary: var(--md-ref-palette-secondary-40);
+  --md-sys-color-on-secondary: var(--md-ref-palette-secondary-100);
+  --md-sys-color-secondary-container: var(--md-ref-palette-secondary-90);
+  --md-sys-color-on-secondary-container: var(--md-ref-palette-secondary-10);
+
+  --md-sys-color-tertiary: var(--md-ref-palette-tertiary-40);
+  --md-sys-color-on-tertiary: var(--md-ref-palette-tertiary-100);
+  --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary-90);
+  --md-sys-color-on-tertiary-container: var(--md-ref-palette-tertiary-10);
+
+  --md-sys-color-error: var(--md-ref-palette-error-40);
+  --md-sys-color-on-error: var(--md-ref-palette-error-100);
+  --md-sys-color-error-container: var(--md-ref-palette-error-90);
+  --md-sys-color-on-error-container: var(--md-ref-palette-error-10);
+
+  --md-sys-color-surface: var(--md-ref-palette-neutral-98);
+  --md-sys-color-surface-dim: var(--md-ref-palette-neutral-87);
+  --md-sys-color-surface-bright: var(--md-ref-palette-neutral-98);
+  --md-sys-color-surface-container-lowest: var(--md-ref-palette-neutral-100);
+  --md-sys-color-surface-container-low: var(--md-ref-palette-neutral-96);
+  --md-sys-color-surface-container: var(--md-ref-palette-neutral-94);
+  --md-sys-color-surface-container-high: var(--md-ref-palette-neutral-92);
+  --md-sys-color-surface-container-highest: var(--md-ref-palette-neutral-90);
+  --md-sys-color-on-surface: var(--md-ref-palette-neutral-10);
+  --md-sys-color-on-surface-variant: var(--md-ref-palette-neutral-variant-30);
+
+  --md-sys-color-outline: var(--md-ref-palette-neutral-variant-50);
+  --md-sys-color-outline-variant: var(--md-ref-palette-neutral-variant-80);
+
+  /* Hairlines. Deliberately lighter than M3's outline roles: every border, divider,
+     hover edge and focus ring in the app draws from these four. */
+  --md-border: var(--md-ref-palette-neutral-92);
+  --md-border-hover: var(--md-ref-palette-neutral-90);
+  --md-border-control: var(--md-ref-palette-neutral-87);  /* checkbox and slider edges */
+  /* focus rings, quote bars: halfway between primary 80 and 90 */
+  --md-border-accent: color-mix(in srgb, var(--md-ref-palette-primary-80), var(--md-ref-palette-primary-90));
+
+  --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-20);
+  --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-95);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-primary-80);
+
+  --md-sys-color-scrim: var(--md-ref-palette-neutral-0);
+  --md-sys-color-shadow: var(--md-ref-palette-neutral-0);
+
+  /* The same roles in the comma-separated forms some Obsidian variables require. */
+  --accent-h: 228;            /* primary-40 as HSL */
+  --accent-s: 29%;
+  --accent-l: 44%;
+  --mono-rgb-0: 249, 249, 255;    /* surface */
+  --mono-rgb-100: 23, 28, 37;     /* on-surface */
+  --color-red-rgb: 191, 0, 49;    /* error */
+
+  /* Obsidian's neutral ramp, so anything not mapped below stays in the palette. */
+  --color-base-00: var(--md-ref-palette-neutral-98);
+  --color-base-05: var(--md-ref-palette-neutral-96);
+  --color-base-10: var(--md-ref-palette-neutral-96);
+  --color-base-20: var(--md-ref-palette-neutral-94);
+  --color-base-25: var(--md-ref-palette-neutral-92);
+  --color-base-30: var(--md-ref-palette-neutral-90);
+  --color-base-35: var(--md-ref-palette-neutral-87);
+  --color-base-40: var(--md-ref-palette-neutral-80);
+  --color-base-50: var(--md-ref-palette-neutral-60);
+  --color-base-60: var(--md-ref-palette-neutral-50);
+  --color-base-70: var(--md-ref-palette-neutral-30);
+  --color-base-100: var(--md-ref-palette-neutral-10);
+}
+
+/* ───────────── Layer 2: system roles, dark ───────────── */
+body.theme-dark {
+  --md-sys-color-primary: var(--md-ref-palette-primary-80);
+  --md-sys-color-on-primary: var(--md-ref-palette-primary-20);
+  --md-sys-color-primary-container: var(--md-ref-palette-primary-30);
+  --md-sys-color-on-primary-container: var(--md-ref-palette-primary-90);
+
+  --md-sys-color-secondary: var(--md-ref-palette-secondary-80);
+  --md-sys-color-on-secondary: var(--md-ref-palette-secondary-20);
+  --md-sys-color-secondary-container: var(--md-ref-palette-secondary-30);
+  --md-sys-color-on-secondary-container: var(--md-ref-palette-secondary-90);
+
+  --md-sys-color-tertiary: var(--md-ref-palette-tertiary-80);
+  --md-sys-color-on-tertiary: var(--md-ref-palette-tertiary-20);
+  --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary-30);
+  --md-sys-color-on-tertiary-container: var(--md-ref-palette-tertiary-90);
+
+  --md-sys-color-error: var(--md-ref-palette-error-80);
+  --md-sys-color-on-error: var(--md-ref-palette-error-20);
+  --md-sys-color-error-container: var(--md-ref-palette-error-30);
+  --md-sys-color-on-error-container: var(--md-ref-palette-error-90);
+
+  --md-sys-color-surface: var(--md-ref-palette-neutral-6);
+  --md-sys-color-surface-dim: var(--md-ref-palette-neutral-6);
+  --md-sys-color-surface-bright: var(--md-ref-palette-neutral-24);
+  --md-sys-color-surface-container-lowest: var(--md-ref-palette-neutral-4);
+  --md-sys-color-surface-container-low: var(--md-ref-palette-neutral-10);
+  --md-sys-color-surface-container: var(--md-ref-palette-neutral-12);
+  --md-sys-color-surface-container-high: var(--md-ref-palette-neutral-17);
+  --md-sys-color-surface-container-highest: var(--md-ref-palette-neutral-22);
+  --md-sys-color-on-surface: var(--md-ref-palette-neutral-90);
+  --md-sys-color-on-surface-variant: var(--md-ref-palette-neutral-variant-80);
+
+  --md-sys-color-outline: var(--md-ref-palette-neutral-variant-60);
+  --md-sys-color-outline-variant: var(--md-ref-palette-neutral-variant-30);
+
+  --md-border: var(--md-ref-palette-neutral-17);
+  --md-border-hover: var(--md-ref-palette-neutral-20);
+  --md-border-control: var(--md-ref-palette-neutral-24);
+  --md-border-accent: var(--md-ref-palette-primary-35);
+
+  --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-90);
+  --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-20);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-primary-40);
+
+  --md-sys-color-scrim: var(--md-ref-palette-neutral-0);
+  --md-sys-color-shadow: var(--md-ref-palette-neutral-0);
+
+  --accent-h: 229;            /* primary-80 as HSL */
+  --accent-s: 100%;
+  --accent-l: 86%;
+  --mono-rgb-0: 14, 20, 28;       /* surface */
+  --mono-rgb-100: 222, 226, 239;  /* on-surface */
+  --color-red-rgb: 255, 179, 180; /* error */
+
+  --color-base-00: var(--md-ref-palette-neutral-6);
+  --color-base-05: var(--md-ref-palette-neutral-4);
+  --color-base-10: var(--md-ref-palette-neutral-10);
+  --color-base-20: var(--md-ref-palette-neutral-12);
+  --color-base-25: var(--md-ref-palette-neutral-17);
+  --color-base-30: var(--md-ref-palette-neutral-22);
+  --color-base-35: var(--md-ref-palette-neutral-24);
+  --color-base-40: var(--md-ref-palette-neutral-30);
+  --color-base-50: var(--md-ref-palette-neutral-40);
+  --color-base-60: var(--md-ref-palette-neutral-60);
+  --color-base-70: var(--md-ref-palette-neutral-80);
+  --color-base-100: var(--md-ref-palette-neutral-90);
+}
+
+/* ───────────── Layer 3: Obsidian variables → roles ───────────── */
+body.theme-light,
+body.theme-dark {
+  /* M3 state layers: the content color laid over its container at 8% (hover) / 12% (pressed). */
+  --md-state-hover-on-surface: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  --md-state-pressed-on-surface: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --md-state-hover-primary: color-mix(in srgb, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary));
+  --md-state-hover-secondary-container: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+  --md-state-hover-tertiary-container: color-mix(in srgb, var(--md-sys-color-on-tertiary-container) 8%, var(--md-sys-color-tertiary-container));
+
+  /* Surfaces — "surface for a background area, surface container for a navigation area". */
+  --background-primary: var(--md-sys-color-surface);
+  --background-primary-alt: var(--md-sys-color-surface-container-low);
+  --background-secondary: var(--md-sys-color-surface-container);
+  --background-secondary-alt: var(--md-sys-color-surface-container-high);
+  --titlebar-background: var(--md-sys-color-surface-container);
+  --titlebar-background-focused: var(--md-sys-color-surface-container);
+  --tab-container-background: var(--md-sys-color-surface-container);
+  --tab-background-active: var(--md-sys-color-surface);
+  --ribbon-background: var(--md-sys-color-surface-container);
+  --ribbon-background-collapsed: var(--md-sys-color-surface);
+  --status-bar-background: var(--md-sys-color-surface-container);
+  --canvas-background: var(--md-sys-color-surface);
+  --setting-items-background: var(--md-sys-color-surface-container-low);
+  --code-background: var(--md-sys-color-surface-container-low);
+  --search-result-background: var(--md-sys-color-surface-container-lowest);
+
+  /* Floating surfaces — M3 defaults: menus on surface container, dialogs on container high. */
+  --menu-background: var(--md-sys-color-surface-container);
+  --suggestion-background: var(--md-sys-color-surface-container);
+  --modal-background: var(--md-sys-color-surface-container-high);
+  /* Settings: its pages sit on surface, so the sticky page header must be surface too
+     or it shows as a tinted band. The sidebar matches the setting cards. */
+  --settings-background: var(--md-sys-color-surface);
+  --modal-sidebar-background: var(--md-sys-color-surface-container-low);
+  --background-modifier-cover: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  --background-modifier-box-shadow: color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
+
+  /* Text and icons — on-surface, on-surface-variant for lower emphasis. */
+  --text-normal: var(--md-sys-color-on-surface);
+  --text-muted: var(--md-sys-color-on-surface-variant);
+  --text-faint: var(--md-sys-color-outline);
+  --code-normal: var(--md-sys-color-on-surface);
+  --caret-color: var(--md-sys-color-primary);
+  --titlebar-text-color: var(--md-sys-color-on-surface-variant);
+  --titlebar-text-color-focused: var(--md-sys-color-on-surface);
+  --status-bar-text-color: var(--md-sys-color-on-surface-variant);
+  --tab-text-color: var(--md-sys-color-on-surface-variant);
+  --tab-text-color-active: var(--md-sys-color-on-surface);
+  --tab-text-color-focused-active: var(--md-sys-color-on-surface);
+  --icon-color: var(--md-sys-color-on-surface-variant);
+  --icon-color-hover: var(--md-sys-color-on-surface);
+  --icon-color-focused: var(--md-sys-color-on-surface);
+  --icon-color-active: var(--md-sys-color-primary);
+  --collapse-icon-color: var(--md-sys-color-on-surface-variant);
+
+  /* Borders — all from the hairline tokens. Most of Obsidian's other border variables
+     (settings rows, code blocks, properties, pills, cards) derive from the first three. */
+  --background-modifier-border: var(--md-border);
+  --background-modifier-border-hover: var(--md-border-hover);
+  --background-modifier-border-focus: var(--md-border-accent);
+  --divider-color: var(--md-border);
+  --divider-color-hover: var(--md-border-accent);
+  --tab-outline-color: var(--md-border); /* line under tab bars and around the active tab */
+  --tab-divider-color: var(--md-border);
+  --nav-indentation-guide-color: transparent; /* no guide line beside nested tree items */
+  --indentation-guide-color: var(--md-border);
+  --indentation-guide-color-active: var(--md-border-control);
+  --titlebar-border-color: var(--md-border);
+  --status-bar-border-color: var(--md-border);
+  --modal-border-color: var(--md-border);
+  --prompt-border-color: var(--md-border);
+  --menu-border-color: var(--md-border);
+  --table-border-color: var(--md-border);
+  --hr-color: var(--md-border);
+  --pill-border-color: var(--md-border);
+  --pill-border-color-hover: var(--md-border-hover);
+  --mermaid-border-color: var(--md-border-hover);
+  --canvas-dot-pattern: var(--md-border);
+  --checkbox-border-color: var(--md-border-control);
+  --checkbox-border-color-hover: var(--md-border-accent);
+  --slider-track-background: var(--md-border-hover);
+  --slider-thumb-border-color: var(--md-border-control);
+  /* The ring around buttons, dropdowns and search boxes is a shadow, not a border. */
+  --input-shadow: inset 0 0 0 1px var(--md-border),
+    0 1px 2px 0 color-mix(in srgb, var(--md-sys-color-shadow) 4%, transparent), 0 0 0 0 transparent;
+  --input-shadow-hover: inset 0 0 0 1px var(--md-border-hover),
+    0 1px 2px 0 color-mix(in srgb, var(--md-sys-color-shadow) 6%, transparent), 0 0 0 0 transparent;
+  --bases-table-cell-shadow-focus: 0 0 0 2px var(--md-border-accent);
+
+  /* Primary — high-emphasis fills, text and icons; on-primary on top of it. */
+  --color-accent: var(--md-sys-color-primary);
+  --color-accent-1: var(--md-sys-color-primary);
+  --color-accent-2: var(--md-state-hover-primary);
+  --interactive-accent: var(--md-sys-color-primary);
+  --interactive-accent-hover: var(--md-state-hover-primary);
+  --text-on-accent: var(--md-sys-color-on-primary);
+  --text-on-accent-inverted: var(--md-sys-color-on-primary-container);
+  --text-accent: var(--md-sys-color-primary);
+  --text-accent-hover: var(--md-sys-color-on-primary-container);
+  --link-color: var(--md-sys-color-primary);
+  --link-color-hover: var(--md-sys-color-on-primary-container);
+  --link-unresolved-color: var(--md-sys-color-primary);
+  --checkbox-color: var(--md-sys-color-primary);
+  --checkbox-color-hover: var(--md-state-hover-primary);
+  --checkbox-marker-color: var(--md-sys-color-on-primary);
+  --toggle-thumb-color: var(--md-sys-color-on-primary);
+  --blockquote-border-color: var(--md-border-accent);
+  --embed-border-start: 2px solid var(--md-border-accent);
+  --table-selection-border-color: var(--md-border-accent);
+  --graph-node-focused: var(--md-sys-color-primary);
+  --text-selection: color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+  --table-selection: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+
+  /* Secondary — recessive fills: selection state of navigation, neutral buttons, hover. */
+  --nav-item-color: var(--md-sys-color-on-surface-variant);
+  --nav-item-color-hover: var(--md-sys-color-on-surface);
+  --nav-item-color-active: var(--md-sys-color-on-secondary-container);
+  --nav-item-color-selected: var(--md-sys-color-on-secondary-container);
+  --nav-item-background-hover: var(--md-state-hover-on-surface);
+  --nav-item-background-active: var(--md-sys-color-secondary-container);
+  --nav-item-background-selected: var(--md-sys-color-secondary-container);
+  --background-modifier-hover: var(--md-state-hover-on-surface);
+  --background-modifier-active-hover: var(--md-sys-color-secondary-container);
+  --metadata-input-background-active: var(--md-state-hover-on-surface);
+  --interactive-normal: var(--md-sys-color-surface-container-high);
+  --interactive-hover: var(--md-sys-color-surface-container-highest);
+  --dropdown-background: var(--md-sys-color-surface-container-high);
+  --dropdown-background-hover: var(--md-sys-color-surface-container-highest);
+  --background-modifier-form-field: var(--md-sys-color-surface-container-lowest);
+  --scrollbar-thumb-bg: var(--md-state-pressed-on-surface);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--md-sys-color-on-surface) 24%, transparent);
+
+  /* Tertiary — small elements that need special emphasis: tags, highlights, external links. */
+  --tag-color: var(--md-sys-color-on-tertiary-container);
+  --tag-color-hover: var(--md-sys-color-on-tertiary-container);
+  --tag-background: var(--md-sys-color-tertiary-container);
+  --tag-background-hover: var(--md-state-hover-tertiary-container);
+  --tag-border-color: transparent;
+  --tag-border-color-hover: transparent;
+  --link-external-color: var(--md-sys-color-tertiary);
+  --link-external-color-hover: var(--md-sys-color-on-tertiary-container);
+  --highlight-background: var(--md-sys-color-tertiary-container);
+  --text-highlight-bg: var(--md-sys-color-tertiary-container);
+  --graph-node-tag: var(--md-sys-color-tertiary);
+
+  /* Error. */
+  --color-red: var(--md-sys-color-error);
+  --text-error: var(--md-sys-color-error);
+  --background-modifier-error: var(--md-sys-color-error);
+  --background-modifier-error-hover: color-mix(in srgb, var(--md-sys-color-on-error) 8%, var(--md-sys-color-error));
+  --background-modifier-error-rgb: var(--color-red-rgb);
+
+  /* Inverse — notices and tooltips, the way M3 colors a snackbar. */
+  --background-modifier-message: var(--md-sys-color-inverse-surface);
+  --notice-background: var(--md-sys-color-inverse-surface);
+  --notice-color: var(--md-sys-color-inverse-on-surface);
+  --tooltip-background: var(--md-sys-color-inverse-surface);
+  --tooltip-color: var(--md-sys-color-inverse-on-surface);
+
+  /* Graph. */
+  --graph-node: var(--md-sys-color-on-surface-variant);
+  --graph-line: var(--md-sys-color-outline-variant);
+  --graph-node-unresolved: var(--md-sys-color-outline);
+}
+
+/*
+ * The sidebar edge starts below the top bar instead of cutting through it: the sidebar's
+ * header and the tab bar share one color there, so a line between them reads as a stray mark.
+ */
+.workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle {
+  --divider-vertical-height: calc(100% - var(--header-height));
+}
+
+/* While a pane edge is being dragged, show it in the light accent rather than full primary. */
+.workspace-leaf-resize-handle.is-active {
+  background-color: var(--md-border-accent);
+  border-color: var(--md-border-accent);
+}
+
+/*
+ * Tab hover: no extra line under the hovered tab, one even hover shape, and no dividers
+ * stuck to the sides of the hovered or active tab.
+ */
+
+/* Obsidian redraws the tab bar's line inside a hovered tab, blurred; the bar's own line is enough. */
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  box-shadow: none;
+}
+
+/* One even shape for the hover state layer, including on the tab left of the active one. */
+.workspace-split.mod-root .workspace-tab-header .workspace-tab-header-inner {
+  border-radius: 8px;
+}
+
+/* Dividers only between two resting tabs: not beside the hovered or active tab, not after the last. */
+.workspace .mod-root .workspace-tab-header:is(:hover, :last-child, :has(+ .workspace-tab-header:is(:hover, .is-active))) .workspace-tab-header-inner::after {
+  opacity: 0;
+}
+
+/* Note text line height, in both editing and reading view. The app's own UI keeps 1.5. */
+.markdown-source-view,
+.markdown-preview-view,
+.markdown-rendered {
+  --line-height-normal: 2;
+}
+
+/* Highlighted text sits on tertiary-container, so it takes that container's "on" color. */
+body.theme-light .markdown-rendered mark,
+body.theme-dark .markdown-rendered mark,
+body.theme-light .cm-s-obsidian span.cm-highlight,
+body.theme-dark .cm-s-obsidian span.cm-highlight {
+  color: var(--md-sys-color-on-tertiary-container);
+}

@@ -1,0 +1,6 @@
+# Obsidian rewrites these on every pane, tab or window change
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian's in-vault trash
+.trash/

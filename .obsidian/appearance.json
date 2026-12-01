@@ -1,0 +1,11 @@
+{
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "material-palette"
+  ],
+  "showViewHeader": true,
+  "textFontFamily": "Roboto",
+  "interfaceFontFamily": "Roboto",
+  "monospaceFontFamily": "JetBrains Mono",
+  "theme": "moonstone"
+}
