@@ -298,7 +298,7 @@ body.theme-dark {
   /* Floating surfaces — M3 defaults: menus on surface container, dialogs on container high. */
   --menu-background: var(--md-sys-color-surface-container);
   --suggestion-background: var(--md-sys-color-surface-container);
-  --modal-background: var(--md-sys-color-surface-container-high);
+  --modal-background: var(--md-sys-color-surface-container-low);
   /* Settings: its pages sit on surface, so the sticky page header must be surface too
      or it shows as a tinted band. The sidebar matches the setting cards. */
   --settings-background: var(--md-sys-color-surface);
@@ -309,7 +309,12 @@ body.theme-dark {
   /* Text and icons — on-surface, on-surface-variant for lower emphasis. */
   --text-normal: var(--md-sys-color-on-surface);
   --text-muted: var(--md-sys-color-on-surface-variant);
-  --text-faint: var(--md-sys-color-outline);
+  /* M3 has two emphasis levels for text on a surface; outline is for boundaries, not text.
+     Obsidian's third level (placeholders, list markers, code comments) uses the lower one. */
+  --text-faint: var(--md-sys-color-on-surface-variant);
+  --code-comment: var(--md-sys-color-on-surface-variant);
+  --code-operator: var(--md-sys-color-on-surface-variant); /* was red, i.e. the error role */
+  --code-tag: var(--md-sys-color-primary);                 /* was red, i.e. the error role */
   --code-normal: var(--md-sys-color-on-surface);
   --caret-color: var(--md-sys-color-primary);
   --titlebar-text-color: var(--md-sys-color-on-surface-variant);
@@ -331,7 +336,7 @@ body.theme-dark {
   --background-modifier-border-focus: var(--md-border-accent);
   --divider-color: var(--md-border);
   --divider-color-hover: var(--md-border-accent);
-  --tab-outline-color: var(--md-border); /* line under tab bars and around the active tab */
+  --tab-outline-color: transparent; /* islands: the active tab joins its island by fill alone */
   --tab-divider-color: var(--md-border);
   --nav-indentation-guide-color: transparent; /* no guide line beside nested tree items */
   --indentation-guide-color: var(--md-border);
@@ -365,11 +370,13 @@ body.theme-dark {
   --interactive-accent: var(--md-sys-color-primary);
   --interactive-accent-hover: var(--md-state-hover-primary);
   --text-on-accent: var(--md-sys-color-on-primary);
-  --text-on-accent-inverted: var(--md-sys-color-on-primary-container);
+  /* dark label on a user-colored canvas group: dark in both themes */
+  --text-on-accent-inverted: var(--md-ref-palette-neutral-10);
+  /* Hover keeps the role: "on container" colors are only for text on that container. */
   --text-accent: var(--md-sys-color-primary);
-  --text-accent-hover: var(--md-sys-color-on-primary-container);
+  --text-accent-hover: var(--md-sys-color-primary);
   --link-color: var(--md-sys-color-primary);
-  --link-color-hover: var(--md-sys-color-on-primary-container);
+  --link-color-hover: var(--md-sys-color-primary);
   --link-unresolved-color: var(--md-sys-color-primary);
   --checkbox-color: var(--md-sys-color-primary);
   --checkbox-color-hover: var(--md-state-hover-primary);
@@ -391,7 +398,8 @@ body.theme-dark {
   --nav-item-background-active: var(--md-sys-color-secondary-container);
   --nav-item-background-selected: var(--md-sys-color-secondary-container);
   --background-modifier-hover: var(--md-state-hover-on-surface);
-  --background-modifier-active-hover: var(--md-sys-color-secondary-container);
+  /* Active toolbar icons are drawn in primary, so their fill is a primary state layer. */
+  --background-modifier-active-hover: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
   --metadata-input-background-active: var(--md-state-hover-on-surface);
   --interactive-normal: var(--md-sys-color-surface-container-high);
   --interactive-hover: var(--md-sys-color-surface-container-highest);
@@ -409,7 +417,7 @@ body.theme-dark {
   --tag-border-color: transparent;
   --tag-border-color-hover: transparent;
   --link-external-color: var(--md-sys-color-tertiary);
-  --link-external-color-hover: var(--md-sys-color-on-tertiary-container);
+  --link-external-color-hover: var(--md-sys-color-tertiary);
   --highlight-background: var(--md-sys-color-tertiary-container);
   --text-highlight-bg: var(--md-sys-color-tertiary-container);
   --graph-node-tag: var(--md-sys-color-tertiary);
@@ -427,11 +435,102 @@ body.theme-dark {
   --notice-color: var(--md-sys-color-inverse-on-surface);
   --tooltip-background: var(--md-sys-color-inverse-surface);
   --tooltip-color: var(--md-sys-color-inverse-on-surface);
+  --drag-ghost-background: var(--md-sys-color-inverse-surface);
+  --drag-ghost-text-color: var(--md-sys-color-inverse-on-surface);
 
   /* Graph. */
   --graph-node: var(--md-sys-color-on-surface-variant);
   --graph-line: var(--md-sys-color-outline-variant);
   --graph-node-unresolved: var(--md-sys-color-outline);
+}
+
+/*
+ * ───────────── Islands layout ─────────────
+ * After the JetBrains Islands theme: the ribbon, each sidebar and each editor pane is a
+ * rounded panel floating on a frame. The top row (sidebar tabs, editor tabs, window
+ * buttons) sits on the frame like a toolbar; the active editor tab joins its island below.
+ * Frame and islands are told apart by fill, not by borders.
+ */
+body.theme-light,
+body.theme-dark {
+  --md-frame: var(--md-sys-color-surface-container);
+  --md-island: var(--md-sys-color-surface);
+  --island-gap: 5px;
+  --island-radius: 10px;
+}
+
+/* The frame: everything between and around the islands. */
+.workspace,
+.workspace-split.mod-root,
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--md-frame);
+}
+
+/* Ribbon island. */
+.workspace-ribbon.side-dock-ribbon.mod-primary {
+  margin: var(--header-height) 0 var(--island-gap) var(--island-gap);
+  background-color: var(--md-island);
+  border-color: transparent;
+  border-radius: var(--island-radius);
+}
+.sidebar-toggle-button.mod-left {
+  left: var(--island-gap);
+}
+
+/* Sidebar islands. Inside a sidebar, Obsidian's "secondary" background is the island fill. */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  --background-secondary: var(--md-island);
+}
+.workspace-split.mod-left-split .workspace-tabs > .workspace-tab-container {
+  margin-left: var(--island-gap);
+  border-radius: var(--island-radius) var(--island-radius) 0 0;
+}
+/* The vault name bar is the bottom of the left island. */
+.workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
+  margin: 0 0 var(--island-gap) var(--island-gap);
+  width: auto;
+  border-radius: 0 0 var(--island-radius) var(--island-radius);
+}
+.workspace-split.mod-right-split .workspace-tabs > .workspace-tab-container {
+  margin: 0 var(--island-gap) var(--island-gap) 0;
+  border-radius: var(--island-radius);
+}
+
+/* Editor islands: one per pane. Half a gap on the root plus half on each pane gives a full
+   gap at the window edge and between neighbouring panes. */
+.workspace-split.mod-root {
+  padding: 0 calc(var(--island-gap) / 2) calc(var(--island-gap) / 2);
+  /* keep the first tab's curved foot clear of the island's rounded corner */
+  --tab-container-padding-start: calc(var(--island-gap) / 2 + var(--island-radius) + var(--tab-curve));
+}
+/* With the left sidebar collapsed, Obsidian sets this padding by a separate rule that
+   ignores the variable above, so the same clearance is repeated for that case. */
+.is-hidden-frameless:not(.is-fullscreen) .workspace-split.mod-root .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-left: calc(var(--tab-container-padding-start) + var(--frame-left-space));
+}
+.workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
+  margin: 0 calc(var(--island-gap) / 2) calc(var(--island-gap) / 2);
+  border-radius: var(--island-radius);
+  background-color: var(--md-island);
+}
+
+/* The gaps separate the panels, so the sidebar edge shows only on hover or while dragging. */
+.workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle:not(:hover):not(.is-active) {
+  border-color: transparent;
+}
+
+/* The status bar tucks into the bottom-right island's corner. */
+.status-bar {
+  right: var(--island-gap);
+  bottom: var(--island-gap);
+  border-radius: 8px 0 var(--island-radius) 0;
+}
+/* With nothing to show, the bar is still a padded box in the frame color, which reads as a
+   stray tab in the corner. Obsidian hides unused items with an inline display: none. */
+.status-bar:not(:has(.status-bar-item:not([style*="display: none"]))) {
+  display: none;
 }
 
 /*
@@ -473,6 +572,13 @@ body.theme-dark {
 .markdown-preview-view,
 .markdown-rendered {
   --line-height-normal: 2;
+}
+
+/* Destructive buttons are filled with error, so their label is on-error (Obsidian uses the
+   accent's text color, which only happens to match in light theme). */
+button.mod-warning,
+button.mod-destructive.mod-cta {
+  color: var(--md-sys-color-on-error);
 }
 
 /* Highlighted text sits on tertiary-container, so it takes that container's "on" color. */
