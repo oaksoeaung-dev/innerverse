@@ -1,4 +1,5 @@
 {
   "readableLineLength": false,
-  "livePreview": false
+  "livePreview": false,
+  "showIndentGuide": false
 }
