@@ -588,3 +588,38 @@ body.theme-light .cm-s-obsidian span.cm-highlight,
 body.theme-dark .cm-s-obsidian span.cm-highlight {
   color: var(--md-sys-color-on-tertiary-container);
 }
+
+/* Tab Panels plugin: the group container sits on surface-container-low (the plugin uses
+   background-secondary-alt, which is surface-container-high here). Tab panels are borderless:
+   container, selected tab, its curved feet, content panel and tab scrollbar are told apart
+   by fill alone. */
+.tab-panel-container {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: none;
+  --tab-outline-color: transparent;
+  /* Outer corners match the workspace islands instead of the plugin's 1.5em. The plugin derives
+     the inner radius as outer minus padding, which would now go negative, so it is pinned to the
+     plugin's own value (1.5em - 0.8em): the panel and tab corners stay as they were. */
+  --outer-border-radius: var(--island-radius);
+  --inner-border-radius: 0.7em;
+}
+
+.tab-panel-container .tab.selected {
+  border: none;
+}
+
+.tab-panel-container .content-container {
+  box-shadow: none;
+}
+
+.tab-panel-container .tab-scroll-container::-webkit-scrollbar-track {
+  border: none;
+  box-shadow: none;
+}
+
+/* Start the tabs past the panel's rounded corner plus a short straight run, so the first tab's
+   left foot doesn't flow straight into that corner as an S-bend. */
+.tab-panel-container ul.tab-container {
+  margin-inline: calc(var(--inner-border-radius) + var(--tab-curve) * 1.6);
+}
+
