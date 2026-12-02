@@ -1,0 +1,4 @@
+/* Both sidebar toggles share one icon; mirror it for the right sidebar. */
+.sidebar-toggle-button.mod-right svg.hugeicon {
+  transform: scaleX(-1);
+}

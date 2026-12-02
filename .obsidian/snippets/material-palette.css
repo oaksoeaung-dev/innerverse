@@ -328,6 +328,11 @@ body.theme-dark {
   --icon-color-focused: var(--md-sys-color-on-surface);
   --icon-color-active: var(--md-sys-color-primary);
   --collapse-icon-color: var(--md-sys-color-on-surface-variant);
+  /* Icons are drawn in their role at full strength; Obsidian fades resting icons to 85%,
+     which blends them toward the surface and off the role. */
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
 
   /* Borders — all from the hairline tokens. Most of Obsidian's other border variables
      (settings rows, code blocks, properties, pills, cards) derive from the first three. */
@@ -442,6 +447,55 @@ body.theme-dark {
   --graph-node: var(--md-sys-color-on-surface-variant);
   --graph-line: var(--md-sys-color-outline-variant);
   --graph-node-unresolved: var(--md-sys-color-outline);
+
+  /* Callouts — icon, title and tint all come from one color per type, so each type takes
+     a role: primary for neutral notes, secondary for supporting content, tertiary for
+     things to notice, error for problems. */
+  --callout-default: var(--md-sys-color-primary);
+  --callout-info: var(--md-sys-color-primary);
+  --callout-todo: var(--md-sys-color-primary);
+  --callout-summary: var(--md-sys-color-primary);
+  --callout-question: var(--md-sys-color-secondary);
+  --callout-example: var(--md-sys-color-secondary);
+  --callout-quote: var(--md-sys-color-secondary);
+  --callout-tip: var(--md-sys-color-tertiary);
+  --callout-success: var(--md-sys-color-tertiary);
+  --callout-important: var(--md-sys-color-tertiary);
+  --callout-warning: var(--md-sys-color-tertiary);
+  --callout-fail: var(--md-sys-color-error);
+  --callout-error: var(--md-sys-color-error);
+  --callout-bug: var(--md-sys-color-error);
+}
+
+/* Disabled icons: M3 disabled content is on-surface at 38%. */
+.clickable-icon[aria-disabled='true'],
+.metadata-property-icon[aria-disabled='true'] {
+  color: var(--md-sys-color-on-surface);
+  opacity: 0.38;
+}
+
+/* External link marker: Obsidian draws a fixed grey (#888) image. Redrawn as the Hugeicons
+   arrow in the link's own color (tertiary). */
+.external-link {
+  background-image: none;
+  padding-inline-end: 0;
+}
+.external-link::after {
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-start: 0.1em;
+  vertical-align: -0.1em;
+  /* not currentColor: in the editor the marker sits on the URL's formatting span */
+  background-color: var(--link-external-color);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:dir(rtl) .external-link {
+  background-image: none;
+}
+:dir(rtl) .external-link::after {
+  transform: scaleX(-1);
 }
 
 /*
