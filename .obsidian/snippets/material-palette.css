@@ -621,6 +621,18 @@ body.theme-dark {
   opacity: 0;
 }
 
+/* File explorer: no expand/collapse chevron beside folders; clicking the folder still toggles it. */
+.nav-folder-title .collapse-icon {
+  display: none;
+}
+/* Rows normally start 24px in to make room for that chevron. Obsidian measures this padding
+   when it lays out the tree and copies it onto each row inline, so it is set here, not there.
+   8px matches the rows' end padding. */
+.nav-files-container .tree-item-self,
+.nav-files-container .tree-item-self.mod-collapsible {
+  padding-inline-start: var(--size-4-2);
+}
+
 /* Note text line height, in both editing and reading view. The app's own UI keeps 1.5. */
 .markdown-source-view,
 .markdown-preview-view,
