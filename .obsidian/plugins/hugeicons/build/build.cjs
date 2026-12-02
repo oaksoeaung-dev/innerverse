@@ -53,6 +53,7 @@ const look = (n) => alias[pascal(n)] || alias[pascal(n) + 'Icon'] || null;
 const LUCIDE_OVERRIDES = {
   'chevrons-down-up': 'UnfoldLessIcon', // collapse all
   'chevrons-up-down': 'UnfoldMoreIcon', // expand all, dropdown chevrons
+  'pencil': 'PencilEdit01Icon', // Hugeicons' Pencil is an upright tip; this one is diagonal
   'edit-3': 'Edit02Icon',
   'pen-line': 'Edit02Icon',
   'align-center-horizontal': 'AlignHorizontalCenterIcon',

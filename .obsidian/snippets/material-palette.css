@@ -316,6 +316,15 @@ body.theme-dark {
   --code-operator: var(--md-sys-color-on-surface-variant); /* was red, i.e. the error role */
   --code-tag: var(--md-sys-color-primary);                 /* was red, i.e. the error role */
   --code-normal: var(--md-sys-color-on-surface);
+  /* Syntax colors (Obsidian's pink, yellow, green, purple, cyan, orange) → roles: structure in
+     primary, text literals in secondary, callables and other literals in tertiary. */
+  --code-keyword: var(--md-sys-color-primary);
+  --code-string: var(--md-sys-color-secondary);
+  --code-function: var(--md-sys-color-tertiary);
+  --code-value: var(--md-sys-color-tertiary);
+  --code-property: var(--md-sys-color-on-surface);
+  --code-punctuation: var(--md-sys-color-on-surface-variant);
+  --code-important: var(--md-sys-color-error);
   --caret-color: var(--md-sys-color-primary);
   --titlebar-text-color: var(--md-sys-color-on-surface-variant);
   --titlebar-text-color-focused: var(--md-sys-color-on-surface);
@@ -382,7 +391,11 @@ body.theme-dark {
   --text-accent-hover: var(--md-sys-color-primary);
   --link-color: var(--md-sys-color-primary);
   --link-color-hover: var(--md-sys-color-primary);
-  --link-unresolved-color: var(--md-sys-color-primary);
+  /* Unresolved links: lower emphasis by role (on-surface-variant), not by fading to 70%. */
+  --link-unresolved-color: var(--md-sys-color-on-surface-variant);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--md-sys-color-outline);
   --checkbox-color: var(--md-sys-color-primary);
   --checkbox-color-hover: var(--md-state-hover-primary);
   --checkbox-marker-color: var(--md-sys-color-on-primary);
@@ -465,6 +478,11 @@ body.theme-dark {
   --callout-fail: var(--md-sys-color-error);
   --callout-error: var(--md-sys-color-error);
   --callout-bug: var(--md-sys-color-error);
+}
+
+/* Removed diff lines share the tag color in Obsidian; a removal reads as error. */
+.token.deleted {
+  color: var(--md-sys-color-error);
 }
 
 /* Disabled icons: M3 disabled content is on-surface at 38%. */
@@ -631,6 +649,41 @@ body.theme-dark {
 .nav-files-container .tree-item-self,
 .nav-files-container .tree-item-self.mod-collapsible {
   padding-inline-start: var(--size-4-2);
+}
+
+/* Tables in notes: roomier rows and rounded corners. Collapsed borders can't be rounded, so the
+   table uses separate borders with each line drawn once: every cell draws its end and bottom
+   edges, the first column adds the start edge and the first row adds the top edge. */
+.markdown-rendered table {
+  --md-table-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper { /* live preview pads an inner wrapper */
+  padding: var(--size-4-2) var(--size-4-3);
+}
+.markdown-rendered :is(th, td) {
+  border-width: 0 var(--table-border-width) var(--table-border-width) 0;
+  border-inline-width: 0 var(--table-border-width);
+}
+.markdown-rendered tr > :is(th, td):first-child {
+  border-inline-start-width: var(--table-border-width);
+}
+.markdown-rendered table > :first-child > tr:first-child > :is(th, td) {
+  border-top-width: var(--table-border-width);
+}
+.markdown-rendered table > :first-child > tr:first-child > :first-child {
+  border-start-start-radius: var(--md-table-radius);
+}
+.markdown-rendered table > :first-child > tr:first-child > :last-child {
+  border-start-end-radius: var(--md-table-radius);
+}
+.markdown-rendered table > :last-child > tr:last-child > :first-child {
+  border-end-start-radius: var(--md-table-radius);
+}
+.markdown-rendered table > :last-child > tr:last-child > :last-child {
+  border-end-end-radius: var(--md-table-radius);
 }
 
 /* Note text line height, in both editing and reading view. The app's own UI keeps 1.5. */
